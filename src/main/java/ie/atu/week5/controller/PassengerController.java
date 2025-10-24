@@ -26,7 +26,7 @@ public class PassengerController {
         return ResponseEntity.ok(service.findAll());
     }
 
-    @GetMapping
+    @GetMapping("/{id}")
     public ResponseEntity<Passenger> getOne(@PathVariable String id) {
         Optional<Passenger> maybe = service.findById(id);
         if (maybe.isPresent()) {
@@ -41,7 +41,7 @@ public class PassengerController {
     public ResponseEntity<Passenger> create(@Valid @RequestBody Passenger p) {
         Passenger created = service.create(p);
         return ResponseEntity
-                .created(URI.create("/api/passengers" + created.getPassengerId()))
+                .created(URI.create("/api/passengers/" + created.getPassengerId()))
                 .body(created);
     }
 
